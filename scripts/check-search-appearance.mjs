@@ -48,8 +48,12 @@ try {
   check('reviewed listings cover exactly the 95 registered public pages', () => assert.deepEqual([...appearance.searchPaths].sort(), [...expected].sort()));
   check('all titles and descriptions are distinct', () => { assert.equal(new Set(Object.values(entries).map(e => e.title)).size, 95); assert.equal(new Set(Object.values(entries).map(e => e.description)).size, 95); });
   check('every title carries the brand once without unsupported promotional claims', () => {
-    for (const entry of Object.values(entries)) {
-      assert.equal((entry.title.match(/Imperial Cleaning/g) || []).length, 1);
+    for (const [path, entry] of Object.entries(entries)) {
+      if (path === '/') {
+        assert.equal(entry.title, 'Construction & Commercial Cleaning Idaho Falls | Imperial');
+      } else {
+        assert.equal((entry.title.match(/Imperial Cleaning/g) || []).length, 1);
+      }
       assert.doesNotMatch(entry.title + entry.description, /premier|best in|24 hours|guarantee|licensed|certified|\$\d|\u2014|--/i);
     }
   });

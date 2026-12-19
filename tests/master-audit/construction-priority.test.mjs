@@ -47,9 +47,11 @@ test('homepage search promise leads with construction and names only the headqua
   // Search Console, 2026-10-01: the homepage is the only page ranking for "commercial cleaning idaho falls",
   // "janitorial services idaho falls" and "office cleaning idaho falls", and those positions slipped from
   // 5-6 (Q3 2025) to 8-14 (Q3 2026). The title may name Idaho Falls; other cities belong on their own pages.
+  assert.equal(homeSearch.title, "Construction & Commercial Cleaning Idaho Falls | Imperial");
   assert.match(homeSearch.title, /^Construction/);
   assert.match(homeSearch.title, /Idaho Falls/);
-  assert.match(homeSearch.description, /^Construction cleanup and post-construction cleaning/);
+  assert.equal(homeSearch.description, "Post-construction cleanup and commercial janitorial services in Idaho Falls and Eastern Idaho. Handover-ready crews for local builders and businesses.");
+  assert.match(homeSearch.description, /commercial janitorial/);
   for (const value of [homeSearch.title,homeSearch.keywords]) assert.doesNotMatch(value, /Boise|Pocatello|Salt Lake/);
   assert.doesNotMatch(homeSearch.keywords, /Idaho Falls/);
   assert.match(homeSearch.keywords, /construction cleanup/); assert.match(homeSearch.keywords, /construction cleaning/); assert.match(homeSearch.keywords, /post construction cleanup/);
