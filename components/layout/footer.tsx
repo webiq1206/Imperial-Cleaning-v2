@@ -10,6 +10,7 @@ import { allServiceLocations } from "@/data/service-locations";
 import { buildServiceLocationUrl } from "@/lib/routing-utils";
 import { getTopCitiesForState, getIndustryNavLinks, getGuideNavLinks } from "@/lib/page-registry";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_PHONE_TEL, BUSINESS_EMAIL, BUSINESS_ADDRESS, BUSINESS_CITY_LINE, BUSINESS_FULL_ADDRESS, BUSINESS_HOURS, GOOGLE_LISTING_URL } from "@/data/business-info";
+import { IDAHO_FALLS_CONSTRUCTION_ANCHOR } from "@/data/service-priorities";
 
 const social = [
   { label: "Facebook", href: "https://www.facebook.com/imperialcleaninginc" },
@@ -92,7 +93,7 @@ export default function Footer() {
         </div>
       </div>
       {/* Sitewide crawlable links to every city page. Search Console reported 48 of 95 URLs "Discovered - currently not indexed" on 2026-09-29. */}
-      <nav className="footer-cities border-t border-border/30 pt-8 mb-8" aria-label="Construction cleanup by city">{footerStates.map(group => <p key={group.state}><strong>{group.state} construction cleanup:</strong> {group.all.map((city, index) => <span key={city.name}>{index > 0 && ", "}<Link href={buildServiceLocationUrl(city.state, "construction-cleaning", city.name)}>{city.name}</Link></span>)}</p>)}</nav>
+      <nav className="footer-cities border-t border-border/30 pt-8 mb-8" aria-label="Construction cleanup by city">{footerStates.map(group => <p key={group.state}><strong>{group.state} construction cleanup:</strong> {group.all.map((city, index) => <span key={city.name}>{index > 0 && ", "}<Link href={buildServiceLocationUrl(city.state, "construction-cleaning", city.name)}>{city.state === "Idaho" && city.name === "Idaho Falls" ? IDAHO_FALLS_CONSTRUCTION_ANCHOR : city.name}</Link></span>)}</p>)}</nav>
       <div className="border-t border-border/30 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} Imperial Cleaning Inc. All rights reserved.</span>
         <div className="flex flex-wrap items-center gap-5"><Link href="/privacy-policy" className="hover:text-foreground">Privacy</Link><PrivacySettingsButton /><Link href="/terms-of-service" className="hover:text-foreground">Terms</Link><Link href="/sitemap" className="hover:text-foreground">Sitemap</Link></div>

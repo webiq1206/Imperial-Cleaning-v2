@@ -12,6 +12,7 @@ import { navigation } from "@/data/navigation";
 import { allServiceLocations } from "@/data/service-locations";
 import { buildServiceLocationUrl } from "@/lib/routing-utils";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/data/business-info";
+import { IDAHO_FALLS_CONSTRUCTION_ANCHOR } from "@/data/service-priorities";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import SearchBar from "@/components/search-bar";
 import { quoteHref } from "@/lib/quote-context";
@@ -65,7 +66,7 @@ export default function Header() {
                   <div className="flex items-start justify-between gap-6 mb-5"><div><p className="text-foreground">{t.label} services</p><p className="text-xs text-muted-foreground mt-1">{t.blurb}</p></div><Link href={t.hub} className="text-sm text-primary hover:underline whitespace-nowrap" onClick={() => setMenuOpen(false)}>View all →</Link></div>
                   <div className="grid grid-cols-[1.15fr_1fr_1fr] gap-6">
                     <div><p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Services</p><ul className="space-y-0.5">{group(t.id).slice(0, 8).map(l => <li key={l.href}><Link href={l.href} className={menuLink} onClick={() => setMenuOpen(false)}>{l.label}</Link></li>)}</ul></div>
-                    {states.map(state => <div key={state}><p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">{state}</p><ul className="space-y-0.5">{cities(state, t.id).map(c => <li key={c.href}><Link href={c.href} className={menuLink} onClick={() => setMenuOpen(false)}>{c.name}</Link></li>)}</ul></div>)}
+                    {states.map(state => <div key={state}><p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">{state}</p><ul className="space-y-0.5">{cities(state, t.id).map(c => <li key={c.href}><Link href={c.href} className={menuLink} onClick={() => setMenuOpen(false)}>{t.id === "construction" && c.name === "Idaho Falls" ? IDAHO_FALLS_CONSTRUCTION_ANCHOR : c.name}</Link></li>)}</ul></div>)}
                   </div>
                 </div>)}
               </div>
@@ -92,7 +93,7 @@ export default function Header() {
                   {mobileTab === t.id && <div className="pl-4 pt-2 space-y-1">
                     <Link href={t.hub} className="block py-2 text-sm text-primary">View all {t.label.toLowerCase()} →</Link>
                     {group(t.id).map(l => <Link key={l.href} href={l.href} className="block py-2 text-sm text-muted-foreground">{l.label}</Link>)}
-                    {states.map(state => <details key={state} className="pt-1"><summary className="py-2 text-sm text-foreground cursor-pointer">{state} cities</summary><div className="grid grid-cols-2 gap-1 pb-2">{cities(state, t.id).map(c => <Link key={c.href} href={c.href} className="py-1.5 text-sm text-muted-foreground">{c.name}</Link>)}</div></details>)}
+                    {states.map(state => <details key={state} className="pt-1"><summary className="py-2 text-sm text-foreground cursor-pointer">{state} cities</summary><div className="grid grid-cols-2 gap-1 pb-2">{cities(state, t.id).map(c => <Link key={c.href} href={c.href} className="py-1.5 text-sm text-muted-foreground">{t.id === "construction" && c.name === "Idaho Falls" ? IDAHO_FALLS_CONSTRUCTION_ANCHOR : c.name}</Link>)}</div></details>)}
                   </div>}
                 </div>)}</div>
                 <div><p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Quick links</p>

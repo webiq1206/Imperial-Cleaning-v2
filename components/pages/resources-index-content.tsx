@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/ui/breadcrumbs";
 import RelatedContent from "@/components/shared/related-content";
 import { guides } from "@/data/guides";
 import ResourceBrowser from "@/components/resource-browser";
+import { IDAHO_FALLS_CONSTRUCTION_ANCHOR, IDAHO_FALLS_CONSTRUCTION_HREF } from "@/data/service-priorities";
 
 export const metadata: Metadata = {
   title: { absolute: "Cleaning Resources & Guides | Imperial Cleaning Inc" },
@@ -88,7 +89,7 @@ export default function ResourcesHubPage() {
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
             Clear, practical answers about post-construction cleanup, commercial cleaning, and what
-            drives the cost - from the Imperial Cleaning team serving Idaho and Utah.
+            drives the cost - from the Imperial Cleaning team serving Idaho and Utah. For a local handover scope, see <Link href={IDAHO_FALLS_CONSTRUCTION_HREF}>{IDAHO_FALLS_CONSTRUCTION_ANCHOR}</Link>.
           </p>
           {/* Google Preferred Sources. The resource index is the one page whose
               whole purpose is "we publish guides", so the ask fits above the fold

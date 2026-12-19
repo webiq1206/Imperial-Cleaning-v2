@@ -4,7 +4,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { verifiedReviews } from "@/data/reviews";
 import type { PublicReviewLine } from "@/lib/review-line";
 import { homeFaqs } from "@/data/home-faqs";
-import { constructionPhases, constructionResources, CONSTRUCTION_QUOTE_HREF } from "@/data/service-priorities";
+import { constructionPhases, constructionResources, CONSTRUCTION_QUOTE_HREF, IDAHO_FALLS_CONSTRUCTION_ANCHOR, IDAHO_FALLS_CONSTRUCTION_HREF } from "@/data/service-priorities";
 import ProcessTerminalSection from "@/components/process-terminal-section";
 import ReviewsSection from "@/components/reviews-section";
 
@@ -71,7 +71,7 @@ export default function HomeClient({ reviewLine }: { reviewLine: PublicReviewLin
       <div className="area-cards">{[
         { state: "Idaho", slug: "idaho", cities: [{name:"Idaho Falls",slug:"idaho-falls"},{name:"Pocatello",slug:"pocatello"},{name:"Rexburg",slug:"rexburg"},{name:"Boise",slug:"boise"}] },
         { state: "Utah", slug: "utah", cities: [{name:"Salt Lake City",slug:"salt-lake-city"},{name:"Logan",slug:"logan"},{name:"Ogden",slug:"ogden"},{name:"Provo",slug:"provo"}] },
-      ].map(area => <article className="area-card construction-area-card" key={area.slug}><div><span className="eyebrow">CONSTRUCTION SERVICE AREAS</span><h3>{area.state}</h3><ul>{area.cities.map(city => <li key={city.slug}><Link href={`/${area.slug}/construction-cleaning/${city.slug}`}>Construction cleanup in {city.name}<ArrowUpRight size={15} aria-hidden="true" /></Link></li>)}</ul><Link className="text-link" href={`/service-areas/${area.slug}`}>View all {area.state} service areas <ArrowUpRight size={17} aria-hidden="true" /></Link></div></article>)}
+      ].map(area => <article className="area-card construction-area-card" key={area.slug}><div><span className="eyebrow">CONSTRUCTION SERVICE AREAS</span><h3>{area.state}</h3><ul>{area.cities.map(city => <li key={city.slug}><Link href={city.slug === "idaho-falls" ? IDAHO_FALLS_CONSTRUCTION_HREF : `/${area.slug}/construction-cleaning/${city.slug}`}>{city.slug === "idaho-falls" ? IDAHO_FALLS_CONSTRUCTION_ANCHOR : `Construction cleanup in ${city.name}`}<ArrowUpRight size={15} aria-hidden="true" /></Link></li>)}</ul><Link className="text-link" href={`/service-areas/${area.slug}`}>View all {area.state} service areas <ArrowUpRight size={17} aria-hidden="true" /></Link></div></article>)}
       </div><p className="area-commercial-note">Need recurring cleaning instead? See <Link href="/idaho/commercial-cleaning/idaho-falls">commercial cleaning in Idaho Falls</Link> or <Link href="/commercial-cleaning">commercial cleaning across Idaho and Utah</Link>.</p><Link href="/service-areas" className="text-link area-all">Find every service area <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </div></section>
     {/* Native details/summary keeps every answer in the server HTML (closed until opened), so the FAQPage JSON-LD matches crawlable content. */}

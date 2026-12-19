@@ -3,9 +3,11 @@
  * Keep the homepage's primary terms general. City intent belongs on existing city pages.
  */
 export const CONSTRUCTION_QUOTE_HREF = "/contact?service=construction";
+export const IDAHO_FALLS_CONSTRUCTION_HREF = "/idaho/construction-cleaning/idaho-falls";
+export const IDAHO_FALLS_CONSTRUCTION_ANCHOR = "post-construction cleaning in Idaho Falls";
 export const homeSearch = {
-  title: "Construction & Commercial Cleaning, Idaho Falls | Imperial Cleaning",
-  description: "Construction cleanup and post-construction cleaning from Idaho Falls across our Idaho and Utah service areas. Recurring commercial cleaning. Free quotes.",
+  title: "Construction & Commercial Cleaning Idaho Falls | Imperial",
+  description: "Post-construction cleanup and commercial janitorial services in Idaho Falls and Eastern Idaho. Handover-ready crews for local builders and businesses.",
   keywords: "construction cleanup, construction cleaning, post construction cleanup, post-construction cleaning services, commercial construction cleaning, final construction cleaning, rough construction cleaning, builder cleanup",
   headline: "Construction cleanup.",
   benefit: "Ready for handover.",
