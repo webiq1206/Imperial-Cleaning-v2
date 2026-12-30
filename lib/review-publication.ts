@@ -15,7 +15,7 @@ export function crossPlatformReviewTotal(googleCount: number, otherCounts: reado
 
 /** Kept so the unpublished total can be restored without rewriting the sentence. */
 export function hiddenReviewTotalText(total: number): string {
-  return `${total}+ verified reviews across Google, Porch, and BestProsInTown`;
+  return `${total}+ verified reviews on Google`;
 }
 
 /** Null while the total is hidden, so callers render the interim line instead. */
@@ -25,7 +25,6 @@ export function visibleReviewTotalText(total: number): string | null {
 
 /**
  * Interim public line. The whole phrase links to the Google Maps place.
- * The BestPros count stays on the profile card, not in this line.
  */
 export const INTERIM_REVIEW_LINE = {
   label: "Read our reviews on Google",
