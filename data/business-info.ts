@@ -3,8 +3,7 @@
  * All on-site NAP, hours, and schema must read from this module so the website
  * never drifts from what Google shows.
  *
- * Hours verified 2026-06-10 against the GBP listing (also mirrored on
- * BestProsInTown, which aggregates Google data).
+ * Hours verified 2026-06-10 against the Google Business Profile listing.
  */
 
 export const BUSINESS_NAME = "Imperial Cleaning Inc";
@@ -84,6 +83,4 @@ export const GOOGLE_LISTING_URL = "https://share.google/MfZvSeSp2XJUxm3GH";
 export const DIRECTORY_CITATIONS = [
   "https://www.yelp.com/biz/imperial-cleaning-idaho-falls-3",
   "https://www.yellowpages.com/idaho-falls-id/mip/imperial-cleaning-inc-554345832",
-  "https://pro.porch.com/idaho-falls-id/home-cleaners/imperial-cleaning-inc/pp",
-  "https://www.bestprosintown.com/id/idaho-falls/imperial-cleaning-inc-/",
 ] as const;

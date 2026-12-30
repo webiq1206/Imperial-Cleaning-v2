@@ -7,7 +7,7 @@ import {
   publicReviewLine,
 } from "@/lib/review-publication";
 
-/** Google + Porch + BestProsInTown. Computed here so the sum never enters a client bundle. */
+/** Verified Google review count only; quarantined third-party sources stay excluded. */
 export function getCrossPlatformReviewTotal(): number {
   return crossPlatformReviewTotal(
     GOOGLE_REVIEW_COUNT,

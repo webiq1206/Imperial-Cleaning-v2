@@ -56,20 +56,12 @@ export const GOOGLE_REVIEW_COUNT = 42;
  * Independently verifiable third-party rating snapshots.
  * Verified 2026-06-10 against the public profile pages.
  */
-export const RATING_SOURCES = [
-  {
-    platform: "Porch",
-    rating: 5.0,
-    reviewCount: 26,
-    url: "https://pro.porch.com/idaho-falls-id/home-cleaners/imperial-cleaning-inc/pp",
-  },
-  {
-    platform: "BestProsInTown",
-    rating: null as number | null,
-    reviewCount: 34,
-    url: "https://www.bestprosintown.com/id/idaho-falls/imperial-cleaning-inc-/",
-  },
-] as const;
+/**
+ * Unverified third-party profiles are intentionally quarantined. Keep this
+ * list empty until the exact Imperial entity, phone, and profile ownership are
+ * reverified by the release owner.
+ */
+export const RATING_SOURCES = [] as const;
 
 /**
  * The unpublished cross-platform total (GOOGLE_REVIEW_COUNT plus the counts

@@ -74,7 +74,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-border/30 pt-10 mb-10">
-        <h3 className={heading}>Visit or contact us</h3>
+        <h3 className={heading}>Contact us</h3>
         <address className="not-italic text-sm text-muted-foreground leading-relaxed grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div><span className="block text-foreground">{BUSINESS_NAME}</span>{BUSINESS_ADDRESS.street}<br />{BUSINESS_CITY_LINE}</div>
           <div><span className="block text-foreground">Phone</span><a href={`tel:${BUSINESS_PHONE_TEL}`} className="hover:text-foreground">{BUSINESS_PHONE}</a></div>
