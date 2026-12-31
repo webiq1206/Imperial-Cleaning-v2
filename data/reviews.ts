@@ -61,7 +61,19 @@ export const GOOGLE_REVIEW_COUNT = 42;
  * list empty until the exact Imperial entity, phone, and profile ownership are
  * reverified by the release owner.
  */
-export const RATING_SOURCES = [] as const;
+export interface RatingSource {
+  platform: string;
+  rating: number | null;
+  reviewCount: number;
+  url: string;
+}
+
+/**
+ * Unverified third-party profiles are intentionally quarantined. Keep this
+ * list empty until the exact Imperial entity, phone, and profile ownership are
+ * reverified by the release owner.
+ */
+export const RATING_SOURCES: readonly RatingSource[] = [];
 
 /**
  * The unpublished cross-platform total (GOOGLE_REVIEW_COUNT plus the counts
